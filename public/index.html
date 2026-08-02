@@ -1,20 +1,539 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Hello — Public Index</title>
-    <style>
-      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; background:#f7fafc; color:#1a202c }
-      .card { background:white; padding:2rem 2.5rem; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); text-align:center }
-      h1 { margin:0 0 .5rem }
-      p { margin:0 }
-    </style>
-  </head>
-  <body>
-    <div class="card">
-      <h1>Hello, world!</h1>
-      <p>This is the public index page.</p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Luxury Invitation for Alina 🏎️✨</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(140deg, #ff5e62 0%, #ff99ac 50%, #fecfef 100%);
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+      padding: 20px 15px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      padding: 2.2rem 1.5rem;
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(180, 20, 20, 0.18);
+      width: 100%;
+      max-width: 430px;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #111 0%, #333 100%);
+      color: #dfba6d;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: #1a1a1a;
+      font-size: 1.55rem;
+      line-height: 1.35;
+      margin: 8px 0 1.2rem;
+      font-weight: 800;
+    }
+
+    /* Luxury Profile Styling */
+    .profile-card {
+      background: #fff;
+      border: 1px solid #f2c9d4;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 1.3rem;
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(230, 100, 120, 0.06);
+      position: relative;
+    }
+
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #f2b8c6;
+      padding-bottom: 8px;
+    }
+
+    .profile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #d63384;
+    }
+
+    .profile-age {
+      background: #ff2800;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .profile-traits {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .profile-traits li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .profile-traits li:last-child {
+      margin-bottom: 0;
+    }
+
+    p.subtitle {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 60px;
+      position: relative;
+    }
+
+    button {
+      padding: 15px 32px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    #yes-btn {
+      background: linear-gradient(135deg, #ff2800 0%, #e60000 100%);
+      color: white;
+      box-shadow: 0 8px 25px rgba(255, 40, 0, 0.4);
+      width: 100%;
+    }
+
+    #yes-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .date-picker-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group input[type="date"], 
+    .input-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #ffccd5;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fdf5f7;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .input-group input[type="date"]:focus,
+    .input-group textarea:focus {
+      border-color: #ff2800;
+      background: #fff;
+    }
+
+    .input-group textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    #confirm-btn {
+      background: linear-gradient(135deg, #ff2800 0%, #e60000 100%);
+      color: white;
+      width: 100%;
+      box-shadow: 0 8px 25px rgba(255, 40, 0, 0.35);
+    }
+
+    #confirm-btn:disabled {
+      background: #ccc;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Couture Boarding Pass Styling */
+    .boarding-pass {
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+      margin: 18px 0;
+      overflow: hidden;
+      position: relative;
+      text-align: left;
+    }
+
+    .bp-header {
+      background: #111111;
+      color: #dfba6d;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .bp-route {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 18px;
+      background: #fafafa;
+      border-bottom: 2px dashed #e0e0e0;
+      position: relative;
+    }
+
+    /* Side notches for real ticket feel */
+    .bp-route::before, .bp-route::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      width: 22px;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.97);
+      border-radius: 50%;
+      z-index: 2;
+    }
+    .bp-route::before { left: -13px; }
+    .bp-route::after { right: -13px; }
+
+    .route-code {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #111;
+    }
+
+    .route-city {
+      font-size: 0.75rem;
+      color: #777;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .plane-icon {
+      font-size: 1.4rem;
+      color: #ff2800;
+    }
+
+    .bp-details {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 12px;
+      background: #fff;
+    }
+
+    .bp-field label {
+      display: block;
+      font-size: 0.65rem;
+      color: #888;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 3px;
+    }
+
+    .bp-field span {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .bp-footer {
+      background: #f7f7f7;
+      border-top: 1px solid #eee;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .barcode {
+      height: 38px;
+      background: repeating-linear-gradient(
+        90deg,
+        #111,
+        #111 2px,
+        #fff 2px,
+        #fff 4px,
+        #111 4px,
+        #111 7px,
+        #fff 7px,
+        #fff 9px
+      );
+      width: 82%;
+      margin: 0 auto 6px;
+      border-radius: 2px;
+    }
+
+    .barcode-text {
+      font-family: monospace;
+      font-size: 0.7rem;
+      color: #666;
+      letter-spacing: 2.5px;
+    }
+
+    .screenshot-alert {
+      background: #ffe6e6;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 15px;
+      color: #d63384;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #ffccd5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Step 1: Question & Traveller Profile -->
+    <div id="question-screen">
+      <span class="badge">VIP Experience • Spain 🇪🇸</span>
+      
+      <!-- Alina's Profile -->
+      <div class="profile-card">
+        <div class="profile-header">
+          <span class="profile-name">Alina 👑</span>
+          <span class="profile-age">24 yrs • Gorgeous</span>
+        </div>
+        <ul class="profile-traits">
+          <li>🍵 <b>Loves:</b> Matcha latte with coconut milk & green tea</li>
+          <li>🎁 <b>Enjoys:</b> Good surprises & scenic location photoshoots</li>
+          <li>👗 <b>Style:</b> Designer dresses & handbags (that can’t fit her iPhone)</li>
+          <li>✨ <b>Attitude:</b> Moody, but super cute with a good heart & brilliant mind</li>
+        </ul>
+      </div>
+
+      <h1>When would you, Ferrari, be ready to go to Barcelona & Ferrari Land with me? 🏎️✨</h1>
+      
+      <div class="btn-container">
+        <button id="yes-btn" onclick="handleYes()">Select Dates! 📅</button>
+      </div>
     </div>
-  </body>
+
+    <!-- Step 2: Calendar Date Picker -->
+    <div id="planner-screen" class="hidden">
+      <span class="badge">Ferrari Land & Barcelona 🏎️</span>
+      <h2 style="font-family: 'Playfair Display', serif; color: #111; font-size: 1.4rem; margin-bottom: 5px;">Pick your exact dates! 📅</h2>
+      <p class="subtitle">When suits you best, Goddess Alina?</p>
+      
+      <div class="date-picker-container">
+        <div class="input-group">
+          <label for="start-date">Departure Date 🛫</label>
+          <input type="date" id="start-date" required onchange="validateDates()">
+        </div>
+
+        <div class="input-group">
+          <label for="end-date">Return Date 🛬</label>
+          <input type="date" id="end-date" required onchange="validateDates()">
+        </div>
+
+        <div class="input-group">
+          <label for="notes">Special requests / wishes 👑 (Optional)</label>
+          <textarea id="notes" placeholder="e.g. FC Barcelona match, photoshoots in iconic spots, fresh matcha latte..."></textarea>
+        </div>
+      </div>
+
+      <button id="confirm-btn" disabled onclick="handleConfirm()">Confirm Our Trip! ✈️</button>
+    </div>
+
+    <!-- Step 3: Boarding Pass Summary -->
+    <div id="final-screen" class="hidden">
+      <span class="badge" style="background: #28a745; color: #fff;">BOARDING PASS CONFIRMED ✅</span>
+      
+      <div class="boarding-pass">
+        <div class="bp-header">
+          <span>BOARDING PASS</span>
+          <span>FIRST CLASS VIP 👑</span>
+        </div>
+
+        <div class="bp-route">
+          <div>
+            <div class="route-code">WAW</div>
+            <div class="route-city">Warsaw 🇵🇱</div>
+          </div>
+          <div class="plane-icon">✈️</div>
+          <div style="text-align: right;">
+            <div class="route-code">BCN</div>
+            <div class="route-city">Barcelona 🇪🇸</div>
+          </div>
+        </div>
+
+        <div class="bp-details">
+          <div class="bp-field">
+            <label>Passenger</label>
+            <span>Alina 👑</span>
+          </div>
+
+          <div class="bp-field">
+            <label>Nationality</label>
+            <span>BLR / Belarus 🇧🇾</span>
+          </div>
+
+          <div class="bp-field">
+            <label>Flight Dates</label>
+            <span id="summary-dates"></span>
+          </div>
+
+          <div class="bp-field">
+            <label>Seat & Class</label>
+            <span>01A (Couture VIP)</span>
+          </div>
+
+          <div class="bp-field" id="summary-notes-field" style="grid-column: span 2; display: none;">
+            <label>Special Requests / Wishes</label>
+            <span id="summary-notes" style="font-size: 0.85rem; color: #ff2800;"></span>
+          </div>
+        </div>
+
+        <div class="bp-footer">
+          <div class="barcode"></div>
+          <div class="barcode-text">WAW-BCN-ALINA-2026-GODDESS</div>
+        </div>
+      </div>
+
+      <div class="screenshot-alert">
+        📸 Please take a screenshot of this boarding pass & send it to your Prince! 👑📱
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questionScreen = document.getElementById('question-screen');
+    const plannerScreen = document.getElementById('planner-screen');
+    const finalScreen = document.getElementById('final-screen');
+
+    function handleYes() {
+      questionScreen.classList.add('hidden');
+      plannerScreen.classList.remove('hidden');
+      
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('start-date').min = today;
+      document.getElementById('end-date').min = today;
+
+      confetti({ particleCount: 140, spread: 85, origin: { y: 0.6 } });
+    }
+
+    function validateDates() {
+      const startDate = document.getElementById('start-date').value;
+      const endDate = document.getElementById('end-date').value;
+      const confirmBtn = document.getElementById('confirm-btn');
+
+      if (startDate) {
+        document.getElementById('end-date').min = startDate;
+      }
+
+      if (startDate && endDate && endDate >= startDate) {
+        confirmBtn.disabled = false;
+      } else {
+        confirmBtn.disabled = true;
+      }
+    }
+
+    function handleConfirm() {
+      const startDateRaw = document.getElementById('start-date').value;
+      const endDateRaw = document.getElementById('end-date').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const startDate = new Date(startDateRaw).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const endDate = new Date(endDateRaw).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      // Populate Boarding Pass
+      document.getElementById('summary-dates').innerText = `${startDate} – ${endDate}`;
+      
+      if (notes) {
+        document.getElementById('summary-notes').innerText = notes;
+        document.getElementById('summary-notes-field').style.display = 'block';
+      }
+
+      // Display Boarding Pass screen
+      plannerScreen.classList.add('hidden');
+      finalScreen.classList.remove('hidden');
+      
+      confetti({ particleCount: 220, spread: 110, origin: { y: 0.5 } });
+    }
+  </script>
+
+</body>
 </html>
